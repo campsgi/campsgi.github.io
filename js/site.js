@@ -1,0 +1,188 @@
+/* ============================================================
+   Silver Gan Israel — shared page script
+   - Builds the header menu and footer on every page
+   - Opens/closes the mobile menu
+   - Fills in editable text from the "Site Text" Google Sheet
+   ============================================================ */
+
+/* ---- SETTINGS (safe to edit) ---- */
+const SITE = {
+  name: "Silver Gan Israel",
+  tagline: "Jewish Day Camp · Huntington Beach",
+  phone: "949.381.5610",
+  phoneHref: "tel:+19493815610",
+  email: "",                       // e.g. "info@campsgi.com" — leave "" to hide
+  address: "14401 Willow Lane, Huntington Beach, CA 92647",
+  registerUrl: "https://www.ultracamp.com/clientlogin.aspx?idCamp=407&campCode=sgi",
+  donateUrl: "https://www.ultracamp.com/donations/donationintention.aspx?idCamp=407&campCode=sgi",
+  // Publish the "Site Text" tab to the web as CSV (File > Share > Publish to web)
+  // and paste the link here. Leave "" and the text written in the pages is used.
+  siteTextCsvUrl: ""
+};
+
+const MENU = [
+  { href: "index.html",    label: "Home" },
+  { href: "about.html",    label: "About" },
+  { href: "programs.html", label: "Programs" },
+  { href: "dates.html",    label: "Dates & Hours" },
+  { href: "pricing.html",  label: "Tuition" },
+  { href: "tour.html",     label: "Book a Tour" },
+  { href: "staff.html",    label: "Join Our Staff" },
+  { href: "contact.html",  label: "Contact" }
+];
+
+/* ---- Header & footer ---- */
+function currentPage() {
+  const p = location.pathname.split("/").pop();
+  return p === "" ? "index.html" : p;
+}
+
+function el(tag, attrs, text) {
+  const n = document.createElement(tag);
+  if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (text != null) n.textContent = text;
+  return n;
+}
+
+function buildHeader() {
+  const slot = document.getElementById("site-header");
+  if (!slot) return;
+  const here = currentPage();
+
+  const top = el("div", { class: "topbar" });
+  const tw = el("div", { class: "wrap" });
+  const left = el("span", null, "Summer 2027 registration is open · ");
+  const reg = el("a", { href: SITE.registerUrl, target: "_blank", rel: "noopener" }, "Register now →");
+  left.appendChild(reg);
+  const right = el("span");
+  right.appendChild(document.createTextNode("Call us: "));
+  right.appendChild(el("a", { href: SITE.phoneHref }, SITE.phone));
+  tw.append(left, right);
+  top.appendChild(tw);
+
+  const header = el("header", { class: "site-header" });
+  const w = el("div", { class: "wrap" });
+  const brand = el("a", { class: "brand", href: "index.html" });
+  const mark = el("span", { class: "brand-mark", "aria-hidden": "true" });
+  mark.appendChild(el("span", null, "SGI"));
+  const bt = el("span", { class: "brand-text" }, SITE.name);
+  bt.appendChild(el("small", null, SITE.tagline));
+  brand.append(mark, bt);
+
+  const toggle = el("button", { class: "menu-toggle", "aria-expanded": "false", "aria-controls": "main-nav" }, "☰ Menu");
+  const nav = el("nav", { class: "nav", id: "main-nav", "aria-label": "Main" });
+  const ul = el("ul");
+  MENU.forEach(m => {
+    const li = el("li");
+    const a = el("a", { href: m.href }, m.label);
+    if (m.href === here) a.setAttribute("aria-current", "page");
+    li.appendChild(a);
+    ul.appendChild(li);
+  });
+  const li = el("li");
+  li.appendChild(el("a", { class: "btn", href: SITE.registerUrl, target: "_blank", rel: "noopener" }, "Register"));
+  ul.appendChild(li);
+  nav.appendChild(ul);
+
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  w.append(brand, toggle, nav);
+  header.appendChild(w);
+  slot.replaceWith(top, header);
+}
+
+function buildFooter() {
+  const slot = document.getElementById("site-footer");
+  if (!slot) return;
+  const f = el("footer", { class: "site-footer" });
+  const w = el("div", { class: "wrap" });
+  const g = el("div", { class: "footer-grid" });
+
+  const c1 = el("div");
+  c1.appendChild(el("h4", null, SITE.name + " Day Camp"));
+  c1.appendChild(el("p", null, "Orange County's Jewish summer camp — adventure, creativity and Jewish pride on an 11-acre campus."));
+  const contact = el("ul");
+  const lp = el("li"); lp.appendChild(el("a", { href: SITE.phoneHref }, "📞 " + SITE.phone)); contact.appendChild(lp);
+  if (SITE.email) { const le = el("li"); le.appendChild(el("a", { href: "mailto:" + SITE.email }, "✉️ " + SITE.email)); contact.appendChild(le); }
+  contact.appendChild(el("li", null, "📍 " + SITE.address));
+  c1.appendChild(contact);
+
+  const col = (title, links) => {
+    const c = el("div");
+    c.appendChild(el("h4", null, title));
+    const u = el("ul");
+    links.forEach(([href, label, ext]) => {
+      const li = el("li");
+      const a = el("a", { href }, label);
+      if (ext) { a.target = "_blank"; a.rel = "noopener"; }
+      li.appendChild(a); u.appendChild(li);
+    });
+    c.appendChild(u);
+    return c;
+  };
+
+  g.append(
+    c1,
+    col("Camp", [["about.html", "About us"], ["programs.html", "Programs"], ["dates.html", "Dates & hours"], ["pricing.html", "Tuition & aid"]]),
+    col("Families", [[SITE.registerUrl, "Register / log in", true], ["tour.html", "Book a tour"], ["contact.html", "Contact us"], ["privacy.html", "Privacy"]]),
+    col("Get involved", [["staff.html", "Join our staff"], [SITE.donateUrl, "Donate to scholarships", true]])
+  );
+
+  const bottom = el("div", { class: "footer-bottom" });
+  bottom.appendChild(el("span", null, "© " + new Date().getFullYear() + " Silver Gan Israel Day Camp"));
+  bottom.appendChild(el("span", null, "Huntington Beach, California"));
+
+  w.append(g, bottom);
+  f.appendChild(w);
+  slot.replaceWith(f);
+}
+
+/* ---- Editable site text from Google Sheets ----
+   Column A = key (never change), column D = text shown on the site. */
+function parseCsv(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') q = false;
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (c !== "\r") cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+
+function applyText(map) {
+  document.querySelectorAll("[data-text]").forEach(n => {
+    const v = map[n.getAttribute("data-text")];
+    if (v && v.trim()) n.textContent = v;
+  });
+}
+
+async function loadSiteText() {
+  if (!SITE.siteTextCsvUrl || !document.querySelector("[data-text]")) return;
+  const KEY = "sgi-site-text", MAX_AGE = 5 * 60 * 1000;
+  try {
+    const cached = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (cached && Date.now() - cached.t < MAX_AGE) { applyText(cached.map); return; }
+  } catch (e) { /* storage unavailable — fetch instead */ }
+  try {
+    const res = await fetch(SITE.siteTextCsvUrl, { cache: "no-store" });
+    if (!res.ok) return;
+    const map = {};
+    parseCsv(await res.text()).slice(1).forEach(r => { if (r[0]) map[r[0].trim()] = r[3] || ""; });
+    applyText(map);
+    try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), map })); } catch (e) {}
+  } catch (e) { /* keep the text written in the page */ }
+}
+
+buildHeader();
+buildFooter();
+loadSiteText();

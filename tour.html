@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Tour — Silver Gan Israel Day Camp</title>
+<meta name="description" content="Schedule a visit to our 11-acre campus in Huntington Beach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<noscript><p class="wrap"><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="programs.html">Programs</a> · <a href="dates.html">Dates</a> · <a href="pricing.html">Tuition</a> · <a href="tour.html">Tour</a> · <a href="staff.html">Staff</a> · <a href="contact.html">Contact</a> · 949.381.5610</p></noscript>
+<main id="main">
+<section class="page-hero"><div class="wrap">
+<h1 data-text="tour.title">Book a Tour</h1>
+<p data-text="tour.intro">Come see the campus, the pools and the fields — and meet the people who make summer happen.</p>
+</div></section>
+
+<section><div class="wrap grid two">
+<form class="site-form" data-form="Tours" data-thanks="Thanks! We'll call or email you to confirm your tour.">
+<div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="row-2">
+<div class="field"><label for="t-name">Parent name</label><input id="t-name" name="name" type="text" required autocomplete="name"></div>
+<div class="field"><label for="t-phone">Phone</label><input id="t-phone" name="phone" type="tel" required autocomplete="tel"></div>
+</div>
+<div class="field"><label for="t-email">Email</label><input id="t-email" name="email" type="email" required autocomplete="email"></div>
+<div class="row-2">
+<div class="field"><label for="t-kids">Number of children</label><input id="t-kids" name="children" type="text"></div>
+<div class="field"><label for="t-grades">Grades entering</label><input id="t-grades" name="grades" type="text" placeholder="e.g. K and 3rd"></div>
+</div>
+<div class="row-2">
+<div class="field"><label for="t-day">Preferred day &amp; time</label><input id="t-day" name="preferred_time" type="text" required></div>
+<div class="field"><label for="t-alt">Alternate day &amp; time</label><input id="t-alt" name="alternate_time" type="text"></div>
+</div>
+<div class="field"><label for="t-heard">Where did you hear about us?</label>
+<select id="t-heard" name="heard_about"><option value="">Choose one</option><option>Friend or family</option><option>Hebrew Academy</option><option>Calendar or mailing</option><option>Google / online</option><option>Social media</option><option>Other</option></select></div>
+<button class="btn" type="submit">Request a tour</button>
+<div class="form-status" data-status role="status" aria-live="polite"></div>
+</form>
+<div>
+<div class="card top-sun"><h3>Where we are</h3><p>14401 Willow Lane<br>Huntington Beach, CA 92647</p><p class="muted">Near the 405 and 22 freeways, on the Hebrew Academy campus.</p></div>
+<div class="card top-sky mt"><h3>Prefer to call?</h3><p><a href="tel:+19493815610">949.381.5610</a></p></div>
+</div>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="js/site.js"></script>
+<script src="js/forms.js"></script>
+</body>
+</html>
