@@ -18,6 +18,8 @@ const SITE = {
   // Publish the "Site Text" tab to the web as CSV (File > Share > Publish to web)
   // and paste the link here. Leave "" and the text written in the pages is used.
   siteTextCsvUrl: "",
+  facebook: "https://www.facebook.com/silverganisrael",
+  instagram: "https://www.instagram.com/campsgi",
   // Countdown on the home page. Times are Pacific (PDT = UTC-7 in summer).
   campStart: "2027-06-21T09:15:00-07:00",
   campEnd:   "2027-08-13T15:30:00-07:00"
@@ -131,7 +133,9 @@ function buildFooter() {
     c1,
     col("Camp", [["about.html", "About us"], ["programs.html", "Programs"], ["dates.html", "Dates & hours"], ["pricing.html", "Tuition & aid"]]),
     col("Families", [[SITE.registerUrl, "Register / log in", true], ["tour.html", "Book a tour"], ["contact.html", "Contact us"], ["privacy.html", "Privacy"]]),
-    col("Get involved", [["staff.html", "Join our staff"], [SITE.donateUrl, "Donate to scholarships", true]])
+    col("Get involved", [["staff.html", "Join our staff"], [SITE.donateUrl, "Donate to scholarships", true]]
+      .concat(SITE.facebook ? [[SITE.facebook, "Facebook", true]] : [])
+      .concat(SITE.instagram ? [[SITE.instagram, "Instagram", true]] : []))
   );
 
   const bottom = el("div", { class: "footer-bottom" });
@@ -210,7 +214,21 @@ function startCountdown() {
   tick();
 }
 
+/* ---- "Follow along" links on the home page ---- */
+function buildFollow() {
+  const box = document.getElementById("follow-links");
+  if (!box) return;
+  const links = [["Facebook", SITE.facebook], ["Instagram", SITE.instagram]].filter(x => x[1]);
+  if (!links.length) { box.hidden = true; return; }
+  box.appendChild(el("span", null, "Follow along all year: "));
+  links.forEach(([label, url], i) => {
+    if (i) box.appendChild(document.createTextNode(" · "));
+    box.appendChild(el("a", { href: url, target: "_blank", rel: "noopener" }, label));
+  });
+}
+
 buildHeader();
 buildFooter();
+buildFollow();
 startCountdown();
 loadSiteText();
