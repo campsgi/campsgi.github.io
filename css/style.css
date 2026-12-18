@@ -219,3 +219,12 @@ fieldset { border: 0; padding: 0; margin: 0 0 18px; }
 .aca { max-width: 100%; }
 .aca img { flex: none; }
 .aca span { min-width: 0; }
+
+/* ---------- Countdown ---------- */
+.countdown { margin: 22px 0 4px; }
+.cd-label { display: block; font-weight: 800; color: var(--sun); font-size: .9rem; letter-spacing: .02em; margin-bottom: 8px; }
+.cd-units { display: flex; gap: 10px; flex-wrap: wrap; }
+.cd-units div { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); border-radius: 14px; padding: 8px 12px; min-width: 70px; text-align: center; }
+.cd-units b { display: block; font-family: var(--font-head); font-size: 1.9rem; line-height: 1.1; color: #fff; font-variant-numeric: tabular-nums; }
+.cd-units small { color: #cfd9ea; font-size: .78rem; font-weight: 700; }
+@media (max-width: 420px) { .cd-units div { min-width: 0; flex: 1; padding: 8px 6px; } .cd-units b { font-size: 1.5rem; } }

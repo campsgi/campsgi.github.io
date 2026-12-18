@@ -17,7 +17,10 @@ const SITE = {
   donateUrl: "https://www.ultracamp.com/donations/donationintention.aspx?idCamp=407&campCode=sgi",
   // Publish the "Site Text" tab to the web as CSV (File > Share > Publish to web)
   // and paste the link here. Leave "" and the text written in the pages is used.
-  siteTextCsvUrl: ""
+  siteTextCsvUrl: "",
+  // Countdown on the home page. Times are Pacific (PDT = UTC-7 in summer).
+  campStart: "2027-06-21T09:15:00-07:00",
+  campEnd:   "2027-08-13T15:30:00-07:00"
 };
 
 const MENU = [
@@ -183,6 +186,31 @@ async function loadSiteText() {
   } catch (e) { /* keep the text written in the page */ }
 }
 
+/* ---- Countdown to camp ---- */
+function startCountdown() {
+  const box = document.querySelector("[data-countdown]");
+  if (!box) return;
+  const start = new Date(SITE.campStart).getTime();
+  const end = new Date(SITE.campEnd).getTime();
+  const out = k => box.querySelector('[data-cd="' + k + '"]');
+  const label = box.querySelector(".cd-label");
+  const units = box.querySelector(".cd-units");
+  function tick() {
+    const now = Date.now();
+    if (now >= end) { box.hidden = true; return; }
+    if (now >= start) { label.textContent = "Camp is in session — see you there! ☀️"; units.hidden = true; return; }
+    let t = Math.floor((start - now) / 1000);
+    const d = Math.floor(t / 86400); t -= d * 86400;
+    const h = Math.floor(t / 3600); t -= h * 3600;
+    const m = Math.floor(t / 60); const sec = t - m * 60;
+    out("d").textContent = d; out("h").textContent = h;
+    out("m").textContent = String(m).padStart(2, "0"); out("s").textContent = String(sec).padStart(2, "0");
+    setTimeout(tick, 1000);
+  }
+  tick();
+}
+
 buildHeader();
 buildFooter();
+startCountdown();
 loadSiteText();
