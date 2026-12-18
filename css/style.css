@@ -240,3 +240,13 @@ fieldset { border: 0; padding: 0; margin: 0 0 18px; }
 .feat.is-new { border: 0; }
 .follow { font-weight: 800; color: var(--navy); }
 .follow a { color: var(--navy); }
+
+/* ---------- Promo video ---------- */
+.video-sec { padding-top: 10px; }
+.video { max-width: 900px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: var(--navy-deep); }
+.video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.video-play { position: relative; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: var(--navy-deep); display: block; }
+.video-play img { width: 100%; height: 100%; object-fit: cover; opacity: .92; }
+.play-icon { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: var(--sun); box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .15s; }
+.play-icon::after { content: ""; position: absolute; left: 33px; top: 24px; border-left: 28px solid var(--navy-deep); border-top: 18px solid transparent; border-bottom: 18px solid transparent; }
+.video-play:hover .play-icon, .video-play:focus-visible .play-icon { transform: scale(1.08); }

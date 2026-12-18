@@ -227,8 +227,27 @@ function buildFollow() {
   });
 }
 
+/* ---- Promo video: loads YouTube only when someone presses play ---- */
+function setupVideo() {
+  document.querySelectorAll("[data-yt]").forEach(box => {
+    const btn = box.querySelector(".video-play");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const id = box.getAttribute("data-yt");
+      const f = el("iframe", {
+        src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0",
+        title: "Silver Gan Israel video",
+        allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
+        allowfullscreen: ""
+      });
+      box.replaceChildren(f);
+    });
+  });
+}
+
 buildHeader();
 buildFooter();
 buildFollow();
+setupVideo();
 startCountdown();
 loadSiteText();
