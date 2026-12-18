@@ -62,12 +62,8 @@ function buildHeader() {
 
   const header = el("header", { class: "site-header" });
   const w = el("div", { class: "wrap" });
-  const brand = el("a", { class: "brand", href: "index.html" });
-  const mark = el("span", { class: "brand-mark", "aria-hidden": "true" });
-  mark.appendChild(el("span", null, "SGI"));
-  const bt = el("span", { class: "brand-text" }, SITE.name);
-  bt.appendChild(el("small", null, SITE.tagline));
-  brand.append(mark, bt);
+  const brand = el("a", { class: "brand", href: "index.html", "aria-label": "Camp Silver Gan Israel — home" });
+  brand.appendChild(el("img", { src: "img/sgi-logo-sm.png", alt: "Camp Silver Gan Israel", width: "360", height: "124" }));
 
   const toggle = el("button", { class: "menu-toggle", "aria-expanded": "false", "aria-controls": "main-nav" }, "☰ Menu");
   const nav = el("nav", { class: "nav", id: "main-nav", "aria-label": "Main" });
@@ -109,6 +105,10 @@ function buildFooter() {
   if (SITE.email) { const le = el("li"); le.appendChild(el("a", { href: "mailto:" + SITE.email }, "✉️ " + SITE.email)); contact.appendChild(le); }
   contact.appendChild(el("li", null, "📍 " + SITE.address));
   c1.appendChild(contact);
+  const aca = el("a", { class: "aca mt", href: "about.html#accreditation" });
+  aca.appendChild(el("img", { src: "img/aca-accredited.png", alt: "American Camp Association Accredited", width: "150", height: "93" }));
+  aca.appendChild(el("span", null, "Accredited by the American Camp Association"));
+  c1.appendChild(aca);
 
   const col = (title, links) => {
     const c = el("div");
