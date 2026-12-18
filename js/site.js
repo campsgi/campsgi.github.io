@@ -67,7 +67,7 @@ function buildHeader() {
 
   const header = el("header", { class: "site-header" });
   const w = el("div", { class: "wrap" });
-  const brand = el("a", { class: "brand", href: "index.html", "aria-label": "Camp Silver Gan Israel — home" });
+  const brand = el("a", { class: "brand", href: "index.html", "aria-label": "Camp Silver Gan Israel home" });
   brand.appendChild(el("img", { src: "img/sgi-logo-sm.png", alt: "Camp Silver Gan Israel", width: "360", height: "124" }));
 
   const toggle = el("button", { class: "menu-toggle", "aria-expanded": "false", "aria-controls": "main-nav" }, "☰ Menu");
@@ -104,7 +104,7 @@ function buildFooter() {
 
   const c1 = el("div");
   c1.appendChild(el("h4", null, SITE.name + " Day Camp"));
-  c1.appendChild(el("p", null, "Orange County's Jewish summer camp — adventure, creativity and Jewish pride on an 11-acre campus."));
+  c1.appendChild(el("p", null, "Orange County's Jewish summer camp, full of adventure, creativity and Jewish pride on an 11-acre campus."));
   const contact = el("ul");
   const lp = el("li"); lp.appendChild(el("a", { href: SITE.phoneHref }, "📞 " + SITE.phone)); contact.appendChild(lp);
   if (SITE.email) { const le = el("li"); le.appendChild(el("a", { href: "mailto:" + SITE.email }, "✉️ " + SITE.email)); contact.appendChild(le); }
@@ -202,7 +202,7 @@ function startCountdown() {
   function tick() {
     const now = Date.now();
     if (now >= end) { box.hidden = true; return; }
-    if (now >= start) { label.textContent = "Camp is in session — see you there! ☀️"; units.hidden = true; return; }
+    if (now >= start) { label.textContent = "Camp is in session. See you there! ☀️"; units.hidden = true; return; }
     let t = Math.floor((start - now) / 1000);
     const d = Math.floor(t / 86400); t -= d * 86400;
     const h = Math.floor(t / 3600); t -= h * 3600;

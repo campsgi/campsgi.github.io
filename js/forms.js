@@ -51,7 +51,7 @@ document.querySelectorAll("form[data-form]").forEach(form => {
       setStatus(form, "ok", form.getAttribute("data-thanks") || "Thank you! We'll be in touch soon.");
       form.reset();
     } catch (err) {
-      setStatus(form, "err", "Sorry — something went wrong. Please try again, or call us at 949.381.5610.");
+      setStatus(form, "err", "Sorry, something went wrong. Please try again, or call us at 949.381.5610.");
     } finally {
       btn.disabled = false;
     }
