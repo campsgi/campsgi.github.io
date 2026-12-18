@@ -7,7 +7,7 @@
 // Paste the Apps Script web app URL here (ends in /exec).
 // When you change the script later, use Deploy > Manage deployments > Edit,
 // NOT "New deployment" — a new deployment changes this URL.
-const FORMS_ENDPOINT = "";
+const FORMS_ENDPOINT = "https://script.google.com/macros/s/AKfycbzIa46tH5NKNXTVqN2hPerdDB67rjAUWsLtKiCIn-sqsmzS8QU0P9mnZHXl85hwoima0Q/exec";
 
 function formToObject(form) {
   const data = {};
