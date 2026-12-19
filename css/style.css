@@ -251,3 +251,13 @@ fieldset { border: 0; padding: 0; margin: 0 0 18px; }
 .play-icon::after { content: ""; position: absolute; left: 33px; top: 24px; border-left: 28px solid var(--navy-deep); border-top: 18px solid transparent; border-bottom: 18px solid transparent; }
 .video-play:hover .play-icon, .video-play:focus-visible .play-icon { transform: scale(1.08); }
 .feats.four { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+/* ---------- Camp songs ---------- */
+.song-wrap { max-width: 760px; }
+.song { margin-bottom: 48px; }
+.spotify { width: 100%; border: 0; border-radius: 12px; margin: 10px 0 22px; }
+.lyrics { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; box-shadow: var(--shadow); }
+.stanza { margin-bottom: 20px; }
+.stanza p { margin: 0; font-size: 1.08rem; line-height: 1.7; }
+.chorus-note { font-weight: 800; color: var(--coral); margin: 0 0 20px; font-style: italic; }
+.stanza .tag { display: inline-block; font-size: .8rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--silver); color: var(--navy); margin-bottom: 8px; }

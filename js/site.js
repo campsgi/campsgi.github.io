@@ -131,7 +131,7 @@ function buildFooter() {
 
   g.append(
     c1,
-    col("Camp", [["about.html", "About us"], ["programs.html", "Programs"], ["dates.html", "Dates & hours"], ["pricing.html", "Tuition & aid"]]),
+    col("Camp", [["about.html", "About us"], ["programs.html", "Programs"], ["dates.html", "Dates & hours"], ["pricing.html", "Tuition & aid"], ["songs.html", "Camp songs"]]),
     col("Families", [[SITE.registerUrl, "Register / log in", true], ["tour.html", "Book a tour"], ["contact.html", "Contact us"], ["privacy.html", "Privacy"]]),
     col("Get involved", [["staff.html", "Join our staff"], [SITE.donateUrl, "Donate to scholarships", true]]
       .concat(SITE.facebook ? [[SITE.facebook, "Facebook", true]] : [])
