@@ -251,3 +251,15 @@ buildFollow();
 setupVideo();
 startCountdown();
 loadSiteText();
+
+/* ---- tawk.to live chat ---- */
+(function () {
+  window.Tawk_API = window.Tawk_API || {};
+  window.Tawk_LoadStart = new Date();
+  var s1 = document.createElement("script");
+  s1.async = true;
+  s1.src = "https://embed.tawk.to/6b2850a25415a143c8fffb56/1kaanlv5t";
+  s1.charset = "UTF-8";
+  s1.setAttribute("crossorigin", "*");
+  document.body.appendChild(s1);
+})();
