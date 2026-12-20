@@ -261,3 +261,13 @@ fieldset { border: 0; padding: 0; margin: 0 0 18px; }
 .stanza p { margin: 0; font-size: 1.08rem; line-height: 1.7; }
 .chorus-note { font-weight: 800; color: var(--coral); margin: 0 0 20px; font-style: italic; }
 .stanza .tag { display: inline-block; font-size: .8rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--silver); color: var(--navy); margin-bottom: 8px; }
+
+/* ---------- FAQ ---------- */
+.faq-sec { margin-top: 36px; font-size: 1.6rem; }
+.faq-sec:first-child { margin-top: 0; }
+.faq { background: #fff; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
+.faq summary { cursor: pointer; padding: 16px 20px; font-weight: 800; color: var(--navy); list-style: none; position: relative; padding-right: 48px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 1.4rem; color: var(--grass); }
+.faq[open] summary::after { content: "–"; }
+.faq p { margin: 0; padding: 0 20px 18px; }
