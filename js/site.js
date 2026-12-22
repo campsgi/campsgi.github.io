@@ -134,7 +134,7 @@ function buildFooter() {
     c1,
     col("Camp", [["about.html", "About us"], ["programs.html", "Programs"], ["dates.html", "Dates & hours"], ["pricing.html", "Tuition & aid"], ["songs.html", "Camp songs"]]),
     col("Families", [[SITE.registerUrl, "Register / log in", true], ["tour.html", "Book a tour"], ["contact.html", "Contact us"], ["faq.html", "FAQ"], ["privacy.html", "Privacy"]]),
-    col("Get involved", [["staff.html", "Join our staff"], ["refer.html", "Refer a family"], [SITE.donateUrl, "Donate to scholarships", true]]
+    col("Get involved", [["staff.html", "Join our staff"], ["refer.html", "Refer a family"], ["https://jcraftsoc.com", "JCrafts OC workshops", true], [SITE.donateUrl, "Donate to scholarships", true]]
       .concat(SITE.facebook ? [[SITE.facebook, "Facebook", true]] : [])
       .concat(SITE.instagram ? [[SITE.instagram, "Instagram", true]] : []))
   );
