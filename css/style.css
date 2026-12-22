@@ -293,7 +293,8 @@ fieldset { border: 0; padding: 0; margin: 0 0 18px; }
 
 /* ---------- Activity tiles with photos ---------- */
 .feat.has-photo { position: relative; overflow: hidden; min-height: 330px; display: flex; flex-direction: column; justify-content: flex-end; background-size: cover; background-position: center 30%; border: 0; color: #fff; }
-.feat.has-photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,12,61,.92) 0%, rgba(0,12,61,.7) 38%, rgba(0,12,61,.05) 70%); }
+.feat.has-photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,12,61,.78) 0%, rgba(0,12,61,.5) 32%, rgba(0,12,61,0) 62%); }
+.feat.has-photo h3, .feat.has-photo p { text-shadow: 0 1px 3px rgba(0,0,0,.75), 0 0 10px rgba(0,0,0,.35); }
 .feat.has-photo > * { position: relative; }
 .feat.has-photo h3 { color: #fff; }
 .feat.has-photo p { color: rgba(255,255,255,.92); }
