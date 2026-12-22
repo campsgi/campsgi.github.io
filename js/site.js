@@ -115,6 +115,10 @@ function buildFooter() {
   aca.appendChild(el("img", { src: "img/aca-accredited.png", alt: "American Camp Association Accredited", width: "150", height: "93" }));
   aca.appendChild(el("span", null, "Accredited by the American Camp Association"));
   c1.appendChild(aca);
+  const fjc = el("a", { class: "aca fjc mt", href: "https://jewishcamp.org", target: "_blank", rel: "noopener" });
+  fjc.appendChild(el("img", { src: "img/fjc-logo.png", alt: "Foundation for Jewish Camp", width: "600", height: "357", loading: "lazy" }));
+  fjc.appendChild(el("span", null, "Supported by the Foundation for Jewish Camp"));
+  c1.appendChild(fjc);
 
   const col = (title, links) => {
     const c = el("div");

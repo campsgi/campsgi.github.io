@@ -288,3 +288,5 @@ fieldset { border: 0; padding: 0; margin: 0 0 18px; }
 .supporters .section-head, .supporters h2 { max-width: 720px; margin-left: auto; margin-right: auto; }
 .supporter-ad { display: block; max-width: 720px; margin: 10px auto 18px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); }
 .supporter-ad img { width: 100%; height: auto; }
+.fjc { margin-top: 12px; }
+.fjc img { height: 56px; }
