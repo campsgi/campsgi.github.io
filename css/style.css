@@ -271,3 +271,15 @@ fieldset { border: 0; padding: 0; margin: 0 0 18px; }
 .faq summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 1.4rem; color: var(--grass); }
 .faq[open] summary::after { content: "–"; }
 .faq p { margin: 0; padding: 0 20px 18px; }
+
+/* ---------- Footer newsletter + grant ---------- */
+.newsletter { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; background: rgba(255,255,255,.06); border-radius: var(--radius); padding: 22px 24px; margin-bottom: 36px; }
+.newsletter h4 { margin: 0 0 4px; }
+.newsletter p { margin: 0; }
+.news-form { display: flex; gap: 10px; flex: 1; max-width: 460px; min-width: 260px; }
+.news-form input[type=email] { flex: 1; padding: 12px 14px; border-radius: 999px; border: 0; font: inherit; min-width: 0; }
+.grant { display: flex; align-items: center; gap: 16px; margin-top: 30px; font-size: .9rem; }
+.grant p { margin: 0; max-width: 520px; }
+.grant-logo { background: #fff; border-radius: 12px; padding: 8px 12px; flex: none; }
+.grant-logo img { height: 52px; width: auto; }
+@media (max-width: 520px) { .grant { flex-direction: column; align-items: flex-start; } }

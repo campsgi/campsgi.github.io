@@ -14,6 +14,7 @@ const SITE = {
   email: "",                       // e.g. "info@campsgi.com" — leave "" to hide
   address: "14401 Willow Lane, Huntington Beach, CA 92647",
   registerUrl: "https://www.ultracamp.com/clientlogin.aspx?idCamp=407&campCode=sgi",
+  mailchimpAction: "https://camp.us9.list-manage.com/subscribe/post?u=303bf15ce8344b9add063e93e&id=238800e7a5",
   donateUrl: "https://www.ultracamp.com/donations/donationintention.aspx?idCamp=407&campCode=sgi",
   // Publish the "Site Text" tab to the web as CSV (File > Share > Publish to web)
   // and paste the link here. Leave "" and the text written in the pages is used.
@@ -133,16 +134,37 @@ function buildFooter() {
     c1,
     col("Camp", [["about.html", "About us"], ["programs.html", "Programs"], ["dates.html", "Dates & hours"], ["pricing.html", "Tuition & aid"], ["songs.html", "Camp songs"]]),
     col("Families", [[SITE.registerUrl, "Register / log in", true], ["tour.html", "Book a tour"], ["contact.html", "Contact us"], ["faq.html", "FAQ"], ["privacy.html", "Privacy"]]),
-    col("Get involved", [["staff.html", "Join our staff"], [SITE.donateUrl, "Donate to scholarships", true]]
+    col("Get involved", [["staff.html", "Join our staff"], ["refer.html", "Refer a family"], [SITE.donateUrl, "Donate to scholarships", true]]
       .concat(SITE.facebook ? [[SITE.facebook, "Facebook", true]] : [])
       .concat(SITE.instagram ? [[SITE.instagram, "Instagram", true]] : []))
   );
+
+  /* Newsletter sign-up (Mailchimp) */
+  const news = el("div", { class: "newsletter" });
+  const nt = el("div");
+  nt.appendChild(el("h4", null, "Get our newsletter"));
+  nt.appendChild(el("p", null, "Camp news, registration reminders and photos, straight to your inbox."));
+  const nf = el("form", { action: SITE.mailchimpAction, method: "post", target: "_blank", class: "news-form" });
+  nf.appendChild(el("label", { for: "nl-email", class: "hp" }, "Email"));
+  nf.appendChild(el("input", { type: "email", name: "EMAIL", id: "nl-email", placeholder: "Your email", required: "", autocomplete: "email" }));
+  const trap = el("div", { class: "hp", "aria-hidden": "true" });
+  trap.appendChild(el("input", { type: "text", name: "b_303bf15ce8344b9add063e93e_238800e7a5", tabindex: "-1", value: "" }));
+  nf.appendChild(trap);
+  nf.appendChild(el("button", { class: "btn", type: "submit" }, "Sign up"));
+  news.append(nt, nf);
+
+  /* Grant acknowledgment */
+  const grant = el("div", { class: "grant" });
+  const gl = el("a", { href: "https://www.jcfoc.org", target: "_blank", rel: "noopener", class: "grant-logo" });
+  gl.appendChild(el("img", { src: "img/jcfoc.png", alt: "Jewish Community Foundation Orange County", width: "180", height: "117", loading: "lazy" }));
+  grant.appendChild(gl);
+  grant.appendChild(el("p", null, "This program is partially funded by a grant from the Jewish Community Foundation Orange County."));
 
   const bottom = el("div", { class: "footer-bottom" });
   bottom.appendChild(el("span", null, "© " + new Date().getFullYear() + " Silver Gan Israel Day Camp"));
   bottom.appendChild(el("span", null, "Huntington Beach, California"));
 
-  w.append(g, bottom);
+  w.append(news, g, grant, bottom);
   f.appendChild(w);
   slot.replaceWith(f);
 }
