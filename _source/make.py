@@ -112,6 +112,7 @@ page("index.html", "Silver Gan Israel Day Camp | Huntington Beach",
 <div class="why-card"><div class="why-icon" aria-hidden="true">✡️</div><h3>Proud to be Jewish</h3><p>Jewish songs, stories and traditions are part of every fun-filled day, so campers grow up proud of who they are.</p></div>
 <div class="why-card"><div class="why-icon" aria-hidden="true">🌟</div><h3>Role models they look up to</h3><p>Our counselors become the role models campers look up to, and the ones they still talk about years later.</p></div>
 <div class="why-card"><div class="why-icon" aria-hidden="true">📵</div><h3>Counselors who are all in</h3><p>Parents tell us what they love most: our counselors are right there with the kids, playing and caring, not on their phones.</p></div>
+<div class="why-card"><div class="why-icon" aria-hidden="true">🎢</div><h3>So much to do</h3><p>From the water park and Inflat-O-Zone to archery, the SGI Speedway and silent disco, there&rsquo;s always something new to try on our 11-acre campus.</p></div>
 <div class="why-card"><div class="why-icon" aria-hidden="true">🤝</div><h3>Every child is welcome</h3><p>Every child is welcome at SGI, whatever their background, and scholarships help make camp possible for every family.</p></div>
 <div class="why-card"><div class="why-icon" aria-hidden="true">✅</div><h3>ACA accredited</h3><p>SGI is accredited by the American Camp Association, which means we meet up to 300 standards for health, safety and program quality.</p></div>
 </div>

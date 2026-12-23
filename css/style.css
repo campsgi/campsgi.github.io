@@ -327,12 +327,12 @@ fieldset { border: 0; padding: 0; margin: 0 0 18px; }
 .guide-link a { color: var(--sky); text-decoration: underline; }
 
 /* ---------- Why SGI ---------- */
-.why-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 10px; }
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 10px; }
 .why-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px 20px; box-shadow: var(--shadow); text-align: center; }
 .why-icon { font-size: 2rem; width: 64px; height: 64px; margin: 0 auto 12px; display: grid; place-items: center; background: #eef2ff; border-radius: 50%; }
 .why-card h3 { font-size: 1.1rem; margin: 0 0 8px; color: var(--navy); }
 .why-card p { margin: 0; font-size: .95rem; }
-@media (max-width: 1100px) { .why-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 900px) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 700px) { .why-grid { grid-template-columns: 1fr; } .why-card { text-align: left; display: grid; grid-template-columns: 56px 1fr; column-gap: 14px; } .why-icon { grid-row: span 2; width: 52px; height: 52px; font-size: 1.6rem; margin: 0; } }
 
 /* ---------- Questions? Let's talk ---------- */
