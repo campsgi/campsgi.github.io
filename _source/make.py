@@ -103,6 +103,20 @@ page("index.html", "Silver Gan Israel Day Camp | Huntington Beach",
 <p class="center mt"><a href="songs.html">🎵 Listen to our camp songs and sing along</a></p>
 </div></section>
 
+<section class="why"><div class="wrap">
+<div class="section-head center" style="margin-left:auto;margin-right:auto">
+<span class="eyebrow">Why SGI</span>
+<h2>Why families choose Silver Gan Israel</h2>
+</div>
+<div class="why-grid">
+<div class="why-card"><div class="why-icon" aria-hidden="true">✡️</div><h3>Proud to be Jewish</h3><p>Jewish songs, stories and traditions are part of every fun-filled day, so campers grow up proud of who they are.</p></div>
+<div class="why-card"><div class="why-icon" aria-hidden="true">🌟</div><h3>Role models they look up to</h3><p>Our counselors become the role models campers look up to, and the ones they still talk about years later.</p></div>
+<div class="why-card"><div class="why-icon" aria-hidden="true">📵</div><h3>Counselors who are all in</h3><p>Parents tell us what they love most: our counselors are right there with the kids, playing and caring, not on their phones.</p></div>
+<div class="why-card"><div class="why-icon" aria-hidden="true">🤝</div><h3>Every child is welcome</h3><p>Every child is welcome at SGI, whatever their background, and scholarships help make camp possible for every family.</p></div>
+<div class="why-card"><div class="why-icon" aria-hidden="true">✅</div><h3>ACA accredited</h3><p>SGI is accredited by the American Camp Association, which means we meet up to 300 standards for health, safety and program quality.</p></div>
+</div>
+</div></section>
+
 <section class="tint"><div class="wrap">
 <div class="section-head">
 <span class="eyebrow">Our groups</span>
@@ -183,6 +197,11 @@ page("index.html", "Silver Gan Israel Day Camp | Huntington Beach",
 </div></section>
 
 <section><div class="wrap">
+<div class="talk-band">
+<div class="talk-icon" aria-hidden="true">💬</div>
+<div class="talk-text"><h2>Questions? Let&rsquo;s talk.</h2><p>Give us a call to talk with our team, or send a message and weCall us and a real person will pick up, or send us a message and we&rsquo;ll get right back to you.rsquo;ll get right back to you.</p></div>
+<div class="talk-btns"><a class="btn" href="tel:+19493815610">📞 Call 949.381.5610</a><a class="btn ghost" href="contact.html">Send a message</a></div>
+</div>
 <div class="cta-band">
 <div><h2 data-text="home.cta">Summer 2027 starts June 21</h2><p>Early-bird 5% off through March 9 (3-week minimum).</p></div>
 <a class="btn" href="https://www.ultracamp.com/clientlogin.aspx?idCamp=407&amp;campCode=sgi" target="_blank" rel="noopener">Register now</a>
