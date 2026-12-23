@@ -27,13 +27,10 @@ const SITE = {
 };
 
 const MENU = [
-  { href: "index.html",    label: "Home" },
   { href: "about.html",    label: "About" },
-  { href: "programs.html", label: "Programs" },
   { href: "dates.html",    label: "Dates & Hours" },
   { href: "pricing.html",  label: "Tuition" },
   { href: "tour.html",     label: "Book a Tour" },
-  { href: "staff.html",    label: "Join Our Staff" },
   { href: "contact.html",  label: "Contact" }
 ];
 
