@@ -111,14 +111,6 @@ function buildFooter() {
   if (SITE.email) { const le = el("li"); le.appendChild(el("a", { href: "mailto:" + SITE.email }, "✉️ " + SITE.email)); contact.appendChild(le); }
   contact.appendChild(el("li", null, "📍 " + SITE.address));
   c1.appendChild(contact);
-  const aca = el("a", { class: "aca mt", href: "about.html#accreditation" });
-  aca.appendChild(el("img", { src: "img/aca-accredited.png", alt: "American Camp Association Accredited", width: "150", height: "93" }));
-  aca.appendChild(el("span", null, "Accredited by the American Camp Association"));
-  c1.appendChild(aca);
-  const fjc = el("a", { class: "aca fjc mt", href: "https://jewishcamp.org", target: "_blank", rel: "noopener" });
-  fjc.appendChild(el("img", { src: "img/fjc-logo.png", alt: "Foundation for Jewish Camp", width: "600", height: "357", loading: "lazy" }));
-  fjc.appendChild(el("span", null, "Supported by the Foundation for Jewish Camp"));
-  c1.appendChild(fjc);
 
   const col = (title, links) => {
     const c = el("div");
@@ -157,18 +149,30 @@ function buildFooter() {
   nf.appendChild(el("button", { class: "btn", type: "submit" }, "Sign up"));
   news.append(nt, nf);
 
-  /* Grant acknowledgment */
-  const grant = el("div", { class: "grant" });
-  const gl = el("a", { href: "https://www.jcfoc.org", target: "_blank", rel: "noopener", class: "grant-logo" });
-  gl.appendChild(el("img", { src: "img/jcfoc.png", alt: "Jewish Community Foundation Orange County", width: "180", height: "117", loading: "lazy" }));
-  grant.appendChild(gl);
-  grant.appendChild(el("p", null, "This program is partially funded by a grant from the Jewish Community Foundation Orange County."));
+  /* Accreditation, partners and grant: three matching cards */
+  const partners = el("div", { class: "partners" });
+  const card = (href, img, alt, w, h, text, ext) => {
+    const c = el("a", ext ? { class: "aca", href, target: "_blank", rel: "noopener" } : { class: "aca", href });
+    c.appendChild(el("img", { src: img, alt, width: w, height: h, loading: "lazy" }));
+    c.appendChild(el("span", null, text));
+    partners.appendChild(c);
+  };
+  card("about.html#accreditation", "img/aca-accredited.png", "American Camp Association Accredited", "150", "93", "Accredited by the American Camp Association");
+  card("https://jewishcamp.org", "img/fjc-logo.png", "Foundation for Jewish Camp", "600", "357", "Supported by the Foundation for Jewish Camp", true);
+  card("https://www.jcfoc.org", "img/jcfoc.png", "Jewish Community Foundation Orange County", "180", "117", "Partially funded by a grant from the Jewish Community Foundation Orange County", true);
+
+  /* Supporter thank-you: a small line, not a banner */
+  const sup = el("p", { class: "supporter-line" });
+  sup.appendChild(document.createTextNode("Thank you to our supporter Susan Drew, Realtor\u00ae, Keller Williams Pacific Estates, who funds camp scholarships whenever a deal closes from her SGI ad. "));
+  sup.appendChild(el("a", { href: "tel:+15628847861" }, "562-884-7861"));
+  sup.appendChild(document.createTextNode(" \u00b7 "));
+  sup.appendChild(el("a", { href: "img/supporter-susan-drew.jpg", target: "_blank", rel: "noopener" }, "See her ad"));
 
   const bottom = el("div", { class: "footer-bottom" });
   bottom.appendChild(el("span", null, "© " + new Date().getFullYear() + " Silver Gan Israel Day Camp"));
   bottom.appendChild(el("span", null, "Huntington Beach, California"));
 
-  w.append(news, g, grant, bottom);
+  w.append(news, g, partners, sup, bottom);
   f.appendChild(w);
   slot.replaceWith(f);
 }
