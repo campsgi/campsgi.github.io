@@ -305,3 +305,10 @@ fieldset { border: 0; padding: 0; margin: 0 0 18px; }
 .partners .aca img { height: 56px; width: auto; max-width: 110px; object-fit: contain; }
 .supporter-line { margin: 18px 0 0; font-size: .82rem; opacity: .8; }
 .supporter-line a { text-decoration: underline; }
+
+/* ---------- Social icons ---------- */
+.follow { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.social-icons { display: inline-flex; gap: 12px; }
+.social-icon { display: inline-flex; width: 40px; height: 40px; border-radius: 50%; transition: transform .15s ease; }
+.social-icon svg { width: 100%; height: 100%; }
+.social-icon:hover { transform: scale(1.1); }

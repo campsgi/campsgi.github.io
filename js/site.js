@@ -245,13 +245,20 @@ function startCountdown() {
 function buildFollow() {
   const box = document.getElementById("follow-links");
   if (!box) return;
+  const ICONS = {
+    Facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 24v-8.5h2.8l.5-3.3h-3.3v-2.1c0-.9.5-1.8 1.9-1.8h1.5V5.5s-1.3-.2-2.6-.2c-2.7 0-4.4 1.6-4.4 4.5v2.4H7v3.3h2.8V24z"/></svg>',
+    Instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1.1" fill="#fff"/></svg>'
+  };
   const links = [["Facebook", SITE.facebook], ["Instagram", SITE.instagram]].filter(x => x[1]);
   if (!links.length) { box.hidden = true; return; }
-  box.appendChild(el("span", null, "Follow along all year: "));
-  links.forEach(([label, url], i) => {
-    if (i) box.appendChild(document.createTextNode(" · "));
-    box.appendChild(el("a", { href: url, target: "_blank", rel: "noopener" }, label));
+  box.appendChild(el("span", null, "Follow along all year"));
+  const wrap = el("span", { class: "social-icons" });
+  links.forEach(([label, url]) => {
+    const a = el("a", { href: url, target: "_blank", rel: "noopener", class: "social-icon", "aria-label": "SGI on " + label, title: label });
+    a.innerHTML = ICONS[label];
+    wrap.appendChild(a);
   });
+  box.appendChild(wrap);
 }
 
 /* ---- Promo video: loads YouTube only when someone presses play ---- */
