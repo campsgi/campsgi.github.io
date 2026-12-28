@@ -378,7 +378,7 @@ page("tour.html", "Book a Tour | Silver Gan Israel Day Camp",
 <div class="field"><label for="t-name">Parent name</label><input id="t-name" name="name" type="text" required autocomplete="name"></div>
 <div class="field"><label for="t-phone">Phone</label><input id="t-phone" name="phone" type="tel" required autocomplete="tel"></div>
 </div>
-<div class="field"><label for="t-email">Email</label><input id="t-email" name="email" type="email" required autocomplete="email"></div>
+<div class="field"><label for="t-email">Email</label><input id="t-email" name="email" type="email" required autocomplete="email" pattern="[^@ ]+@[^@ ]+[.][^@ ]+" title="Please enter a full email address, like name@example.com"></div>
 <div class="row-2">
 <div class="field"><label for="t-kids">Number of children</label><input id="t-kids" name="children" type="text"></div>
 <div class="field"><label for="t-grades">Grades entering</label><input id="t-grades" name="grades" type="text" placeholder="e.g. K and 3rd"></div>
