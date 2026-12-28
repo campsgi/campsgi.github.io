@@ -530,7 +530,7 @@ page("privacy.html", "Privacy | Silver Gan Israel Day Camp", "How we handle info
 <h2>Who sees it</h2>
 <p>Form answers go to a private spreadsheet that only camp staff can open. We use them to answer you, schedule tours and review applications. We don't sell or share your information.</p>
 <h2>Facebook photos</h2>
-<p>Our Photos page shows posts from our Facebook page. When you open it, Facebook may receive information such as your device and internet address, under its own privacy policy.</p>
+<p>Pictures on our Photos page may load from Facebook. When they do, Facebook may receive information such as your device and internet address, under its own privacy policy.</p>
 <h2>Emails</h2>
 <p>If you apply to join our staff, we'll send you an automatic email about next steps.</p>
 <h2>Deleting your information</h2>
@@ -760,33 +760,28 @@ page("handbook.html", "Parent Handbook | Silver Gan Israel Day Camp",
 """)
 
 page("photos.html", "Photos | Silver Gan Israel Day Camp",
- "The latest photos from Silver Gan Israel, plus our Best of Summer albums.", """
+ "The latest photos from Silver Gan Israel, summer by summer.", """
 <section class="page-hero"><div class="wrap">
 <h1 data-text="photos.title">Camp Photos</h1>
 <p data-text="photos.intro">See what we're up to, and save your favorites.</p>
 </div></section>
 
-<section><div class="wrap grid two" style="align-items:start">
-<div>
-<h2>Latest from camp</h2>
-<p>New photos show up here as we post them on Facebook. Click a photo to open it there, then save it.</p>
-<div class="fb-stream"><iframe src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fsilverganisrael&amp;tabs=timeline&amp;width=500&amp;height=700&amp;small_header=true&amp;adapt_container_width=true" title="Latest Silver Gan Israel posts on Facebook" width="500" height="700" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>
-<p class="muted">Don't see any photos? <a href="https://www.facebook.com/silverganisrael/photos" target="_blank" rel="noopener">Open our photos on Facebook</a>.</p>
-</div>
-<div>
-<h2>Best of each summer</h2>
-<p>Every album opens on Facebook.</p>
-<div class="album-list">
-<a class="btn navy" href="https://www.facebook.com/media/set/?set=a.1598126805682019" target="_blank" rel="noopener">Best of 2026</a>
-<a class="btn navy" href="https://www.facebook.com/media/set/?set=a.1284423897052313" target="_blank" rel="noopener">Best of 2025</a>
-<a class="btn navy" href="https://www.facebook.com/media/set/?set=a.992096072951765" target="_blank" rel="noopener">Best of 2024</a>
-<a class="btn navy" href="https://www.facebook.com/media/set/?set=a.796213935873314" target="_blank" rel="noopener">Best of 2023</a>
-<a class="btn navy" href="https://www.facebook.com/media/set/?set=a.547648737396503" target="_blank" rel="noopener">Best of 2022</a>
-<a class="btn navy" href="https://www.facebook.com/media/set/?set=a.10159295216676077" target="_blank" rel="noopener">Best of 2021</a>
-<a class="btn navy" href="https://www.facebook.com/media/set/?set=a.10158627078991077" target="_blank" rel="noopener">Best of 2020</a>
+<section><div class="wrap">
+<div id="photo-soon">
+<h2>Our albums are on their way</h2>
+<p>We're connecting our summer photo albums to this page. For now, here are a few favorites.</p>
+<div class="photos">
+<img src="img/photos/mini-car.jpg" alt="Two campers riding a mini car" loading="lazy">
+<img src="img/photos/ride.jpg" alt="Campers on a ride" loading="lazy">
+<img src="img/photos/animal.jpg" alt="Camper meeting an animal" loading="lazy">
+<img src="img/photos/card-game.jpg" alt="Campers playing a card game" loading="lazy">
+<img src="img/photos/showtime.jpg" alt="Campers at SGI Showtime" loading="lazy">
+<img src="img/photos/mascot.jpg" alt="Camper with the Gan Izzy mascot" loading="lazy">
 </div>
 </div>
+<div id="photo-app" hidden></div>
 </div></section>
+<script src="js/photos.js?v=""" + VER + """" defer></script>
 """)
 
 page("events.html", "Family Events | Silver Gan Israel Day Camp",
