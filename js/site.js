@@ -127,9 +127,9 @@ function buildFooter() {
 
   g.append(
     c1,
-    col("Camp", [["/about.html", "About us"], ["/programs.html", "Programs"], ["/dates.html", "Dates & hours"], ["/pricing.html", "Tuition & aid"], ["/songs.html", "Camp songs"], ["https://7945075f.flowpaper.com/Booklet55x85incheswithLinks/#page=1", "Camp guide", true]]),
-    col("Families", [[SITE.registerUrl, "Register / log in", true], ["/tour.html", "Book a tour"], ["/contact.html", "Contact us"], ["/faq.html", "FAQ"], ["/privacy.html", "Privacy"]]),
-    col("Get involved", [["/staff.html", "Join our staff"], ["/refer.html", "Refer a family"], ["https://jcraftsoc.com", "JCrafts OC workshops", true], [SITE.donateUrl, "Donate to scholarships", true]]
+    col("Camp", [["/about.html", "About us"], ["/programs.html", "Programs"], ["/dates.html", "Dates & hours"], ["/pricing.html", "Tuition & aid"], ["/photos.html", "Photos"], ["/songs.html", "Camp songs"], ["https://7945075f.flowpaper.com/Booklet55x85incheswithLinks/#page=1", "Camp guide", true], ["https://www.ultracamp.com/store/productCategories.aspx?idCamp=407&campCode=sgi", "Camp store", true], ["https://www.hacds.org", "Hebrew Academy", true]]),
+    col("Families", [[SITE.registerUrl, "Register / log in", true], ["/tour.html", "Book a tour"], ["/contact.html", "Contact us"], ["/faq.html", "FAQ"], ["/handbook.html", "Parent handbook"], ["/lunch.html", "Lunch menu"], ["/transportation.html", "Bus stops & times"], ["/events.html", "Family events"], ["/privacy.html", "Privacy"]]),
+    col("Get involved", [["/staff.html", "Join our staff"], ["/refer.html", "Refer a family"], ["https://jcraftsoc.com", "JCrafts OC workshops", true], ["/support.html", "Chai Club & giving"], [SITE.donateUrl, "Donate to scholarships", true], ["https://www.google.com/maps/search/?api=1&query=Silver+Gan+Israel+Day+Camp+14401+Willow+Lane+Huntington+Beach", "Google reviews", true], ["https://www.yelp.com/biz/silver-gan-israel-day-camp-huntington-beach", "Yelp reviews", true]]
       .concat(SITE.facebook ? [[SITE.facebook, "Facebook", true]] : [])
       .concat(SITE.instagram ? [[SITE.instagram, "Instagram", true]] : []))
   );

@@ -11,6 +11,14 @@
 | Book a Tour | tour.html | Tour request form |
 | Join Our Staff | staff.html | Staff application form (campsgi.com/staff) |
 | Contact | contact.html | Contact form, phone, address |
+| Bus stops | transportation.html | The 4 stops and times |
+| Lunch menu | lunch.html | Weekly menu, Nine Days changes. **Update the Nine Days dates every year** |
+| Parent handbook | handbook.html | Camp rules and procedures |
+| Photos | photos.html | Live Facebook posts and yearly albums |
+| Family events | events.html | Good Night Gan Izzy, event RSVPs |
+| Support | support.html | Chai Club and donations |
+| Staff paperwork | staff-forms.html | For hired staff |
+| Old addresses | js/redirects.js | Sends old short links and numbered pages to the new pages |
 | Privacy | privacy.html | What the forms collect |
 | Not found | 404.html | Friendly "page not found" |
 
