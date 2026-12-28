@@ -26,12 +26,13 @@ const SITE = {
   campEnd:   "2027-08-13T15:30:00-07:00"
 };
 
+// Addresses start with "/" so they also work on the "page not found" page at any depth.
 const MENU = [
-  { href: "about.html",    label: "About" },
-  { href: "dates.html",    label: "Dates & Hours" },
-  { href: "pricing.html",  label: "Tuition" },
-  { href: "tour.html",     label: "Book a Tour" },
-  { href: "contact.html",  label: "Contact" }
+  { href: "/about.html",    label: "About" },
+  { href: "/dates.html",    label: "Dates & Hours" },
+  { href: "/pricing.html",  label: "Tuition" },
+  { href: "/tour.html",     label: "Book a Tour" },
+  { href: "/contact.html",  label: "Contact" }
 ];
 
 /* ---- Header & footer ---- */
@@ -66,8 +67,8 @@ function buildHeader() {
 
   const header = el("header", { class: "site-header" });
   const w = el("div", { class: "wrap" });
-  const brand = el("a", { class: "brand", href: "index.html", "aria-label": "Camp Silver Gan Israel home" });
-  brand.appendChild(el("img", { src: "img/sgi-logo-sm.png", alt: "Camp Silver Gan Israel", width: "360", height: "124" }));
+  const brand = el("a", { class: "brand", href: "/index.html", "aria-label": "Camp Silver Gan Israel home" });
+  brand.appendChild(el("img", { src: "/img/sgi-logo-sm.png", alt: "Camp Silver Gan Israel", width: "360", height: "124" }));
 
   const toggle = el("button", { class: "menu-toggle", "aria-expanded": "false", "aria-controls": "main-nav" }, "☰ Menu");
   const nav = el("nav", { class: "nav", id: "main-nav", "aria-label": "Main" });
@@ -75,7 +76,7 @@ function buildHeader() {
   MENU.forEach(m => {
     const li = el("li");
     const a = el("a", { href: m.href }, m.label);
-    if (m.href === here) a.setAttribute("aria-current", "page");
+    if (m.href === "/" + here) a.setAttribute("aria-current", "page");
     li.appendChild(a);
     ul.appendChild(li);
   });
@@ -126,9 +127,9 @@ function buildFooter() {
 
   g.append(
     c1,
-    col("Camp", [["about.html", "About us"], ["programs.html", "Programs"], ["dates.html", "Dates & hours"], ["pricing.html", "Tuition & aid"], ["songs.html", "Camp songs"], ["https://7945075f.flowpaper.com/Booklet55x85incheswithLinks/#page=1", "Camp guide", true]]),
-    col("Families", [[SITE.registerUrl, "Register / log in", true], ["tour.html", "Book a tour"], ["contact.html", "Contact us"], ["faq.html", "FAQ"], ["privacy.html", "Privacy"]]),
-    col("Get involved", [["staff.html", "Join our staff"], ["refer.html", "Refer a family"], ["https://jcraftsoc.com", "JCrafts OC workshops", true], [SITE.donateUrl, "Donate to scholarships", true]]
+    col("Camp", [["/about.html", "About us"], ["/programs.html", "Programs"], ["/dates.html", "Dates & hours"], ["/pricing.html", "Tuition & aid"], ["/songs.html", "Camp songs"], ["https://7945075f.flowpaper.com/Booklet55x85incheswithLinks/#page=1", "Camp guide", true]]),
+    col("Families", [[SITE.registerUrl, "Register / log in", true], ["/tour.html", "Book a tour"], ["/contact.html", "Contact us"], ["/faq.html", "FAQ"], ["/privacy.html", "Privacy"]]),
+    col("Get involved", [["/staff.html", "Join our staff"], ["/refer.html", "Refer a family"], ["https://jcraftsoc.com", "JCrafts OC workshops", true], [SITE.donateUrl, "Donate to scholarships", true]]
       .concat(SITE.facebook ? [[SITE.facebook, "Facebook", true]] : [])
       .concat(SITE.instagram ? [[SITE.instagram, "Instagram", true]] : []))
   );
@@ -155,16 +156,16 @@ function buildFooter() {
     c.appendChild(el("span", null, text));
     partners.appendChild(c);
   };
-  card("about.html#accreditation", "img/aca-accredited.png", "American Camp Association Accredited", "150", "93", "Accredited by the American Camp Association");
-  card("https://jewishcamp.org", "img/fjc-logo.png", "Foundation for Jewish Camp", "600", "357", "Supported by the Foundation for Jewish Camp", true);
-  card("https://www.jcfoc.org", "img/jcfoc.png", "Jewish Community Foundation Orange County", "180", "117", "Partially funded by a grant from the Jewish Community Foundation Orange County", true);
+  card("/about.html#accreditation", "/img/aca-accredited.png", "American Camp Association Accredited", "150", "93", "Accredited by the American Camp Association");
+  card("https://jewishcamp.org", "/img/fjc-logo.png", "Foundation for Jewish Camp", "600", "357", "Supported by the Foundation for Jewish Camp", true);
+  card("https://www.jcfoc.org", "/img/jcfoc.png", "Jewish Community Foundation Orange County", "180", "117", "Partially funded by a grant from the Jewish Community Foundation Orange County", true);
 
   /* Supporter thank-you: a small line, not a banner */
   const sup = el("p", { class: "supporter-line" });
   sup.appendChild(document.createTextNode("Thank you to our supporter Susan Drew, Realtor\u00ae, Keller Williams Pacific Estates, who funds camp scholarships whenever a deal closes from her SGI ad. "));
   sup.appendChild(el("a", { href: "tel:+15628847861" }, "562-884-7861"));
   sup.appendChild(document.createTextNode(" \u00b7 "));
-  sup.appendChild(el("a", { href: "img/supporter-susan-drew.jpg", target: "_blank", rel: "noopener" }, "See her ad"));
+  sup.appendChild(el("a", { href: "/img/supporter-susan-drew.jpg", target: "_blank", rel: "noopener" }, "See her ad"));
 
   const bottom = el("div", { class: "footer-bottom" });
   bottom.appendChild(el("span", null, "© " + new Date().getFullYear() + " Silver Gan Israel Day Camp"));
