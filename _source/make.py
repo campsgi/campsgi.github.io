@@ -1,4 +1,4 @@
-import os, sys, time
+import os, re, sys, time
 VER = time.strftime("%Y%m%d%H%M")
 OUT = sys.argv[1]
 
@@ -35,6 +35,8 @@ def page(fname, title, desc, body, forms=False, noindex=False):
     html = HEAD.format(title=title, desc=desc, extra=extra, ver=VER) + body.strip() + "\n" + TAIL.format(
         forms='\n<script src="js/forms.js?v=' + VER + '"></script>' if forms else "", ver=VER)
     html = add_feat_photos(html)
+    if fname == "404.html":   # shown at any address, so its links must start from the site root
+        html = re.sub(r'(href|src)="(?!https?:|#|/|tel:|mailto:)', r'\1="/', html)
     with open(os.path.join(OUT, fname), "w") as f:
         f.write(html)
 
