@@ -14,7 +14,7 @@
 | Bus stops | transportation.html | The 4 stops and times |
 | Lunch menu | lunch.html | Weekly menu, Nine Days changes. **Update the Nine Days dates every year** |
 | Parent handbook | handbook.html | Camp rules and procedures |
-| Photos | photos.html | Yearly albums that open on our site (js/photos.js). Shows a short note until /api/photos is connected |
+| Photos | photos.html | Yearly albums on our own site. Pictures are in img/albums, one folder per year; js/photos.js says how to add one |
 | Family events | events.html | Good Night Gan Izzy, event RSVPs |
 | Support | support.html | Chai Club and donations |
 | Staff paperwork | staff-forms.html | For hired staff |

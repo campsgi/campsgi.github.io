@@ -1,18 +1,21 @@
 /* ============================================================
    Photos page: albums open here, on our own website.
-   Album lists come from /api/photos. Until that is connected to
-   Facebook, visitors see a few camp pictures and a short note.
+   The pictures are in img/albums/<year>/ as 001.jpg (big) and
+   001s.jpg (small), 002.jpg and 002s.jpg, and so on.
+   To add an album: add its folder, then its year and number of photos below.
    ============================================================ */
 (function () {
-  const box = document.getElementById("photo-app"), soon = document.getElementById("photo-soon");
+  const ALBUMS = {2020: 250, 2021: 113, 2022: 40, 2023: 41, 2024: 134, 2025: 117, 2026: 199}; // year: number of photos
+  const box = document.getElementById("photo-app");
   if (!box) return;
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids); return n; };
-  const get = async p => { const r = await fetch("/api/photos" + p); if (!r.ok) throw new Error(r.status); return r.json(); };
-  const pic = (src, alt) => el("img", { src, alt, loading: "lazy", referrerPolicy: "no-referrer" });
-  let albums = [], photos = [], at = 0, turn = 0;
+  const file = (year, n) => "/img/albums/" + year + "/" + String(n).padStart(3, "0");
+  const pic = (src, alt) => el("img", { src, alt, loading: "lazy" });
+  let photos = [], at = 0;
+  const albums = Object.keys(ALBUMS).sort().reverse();
 
   /* ---- big photo view ---- */
-  const big = el("img", { alt: "", referrerPolicy: "no-referrer" }), count = el("p", { className: "lb-count" });
+  const big = el("img", { alt: "" }), count = el("p", { className: "lb-count" });
   const btn = (cls, label, sign, fn) => { const b = el("button", { type: "button", className: cls, textContent: sign, onclick: fn }); b.setAttribute("aria-label", label); return b; };
   const view = el("dialog", { className: "lightbox" }, big, count,
     btn("lb-close", "Close", "×", () => view.close()), btn("lb-prev", "Previous photo", "‹", () => show(at - 1)), btn("lb-next", "Next photo", "›", () => show(at + 1)));
@@ -34,22 +37,19 @@
     const b = el("button", { type: "button", onclick: () => { photos = list; show(i); } }, pic(p.small, ""));
     b.setAttribute("aria-label", "Open photo " + (i + 1)); return b;
   }));
-  const note = t => el("p", { className: "muted", textContent: t });
 
-  async function draw() {
-    const mine = ++turn, key = location.hash.slice(1), a = albums.find(x => x.key === key);
+  function draw() {
+    const year = location.hash.slice(1);
     if (view.open) view.close();
-    if (a) {
-      box.replaceChildren(el("p", {}, el("a", { href: "#albums", textContent: "← All albums" })), el("h2", { textContent: a.title }), note("Loading photos…"));
+    if (ALBUMS[year]) {
+      const list = Array.from({ length: ALBUMS[year] }, (_, i) => ({ small: file(year, i + 1) + "s.jpg", big: file(year, i + 1) + ".jpg" }));
+      box.replaceChildren(el("p", {}, el("a", { href: "#albums", textContent: "← All albums" })), el("h2", { textContent: "Best of " + year }), grid(list));
       box.scrollIntoView();
-      try { const j = await get("/" + key); if (mine === turn) box.lastChild.replaceWith(j.photos.length ? grid(j.photos) : note("No photos here yet.")); }
-      catch (e) { if (mine === turn) box.lastChild.replaceWith(note("These photos didn't load. Please try again in a few minutes.")); }
       return;
     }
-    const latest = el("div");
-    box.replaceChildren(el("h2", { textContent: "Best of each summer" }), el("div", { className: "album-grid", id: "albums" }, ...albums.map(x =>
-      el("a", { href: "#" + x.key, className: "album" }, ...(x.cover ? [pic(x.cover, "")] : []), el("span", { textContent: x.title })))), latest);
-    try { const j = await get("/latest"); if (mine === turn && j.photos.length) latest.replaceChildren(el("h2", { className: "mt", textContent: "Latest from camp" }), grid(j.photos)); } catch (e) { /* albums still work */ }
+    box.replaceChildren(el("h2", { textContent: "Best of each summer" }), el("div", { className: "album-grid", id: "albums" }, ...albums.map(y =>
+      el("a", { href: "#" + y, className: "album" }, pic(file(y, 1) + "s.jpg", ""), el("span", { textContent: "Best of " + y })))));
   }
-  get("").then(j => { albums = j.albums; soon.hidden = true; box.hidden = false; draw(); window.addEventListener("hashchange", draw); }).catch(() => { /* note stays */ });
+  window.addEventListener("hashchange", draw);
+  draw();
 })();
