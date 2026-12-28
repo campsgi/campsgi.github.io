@@ -37,7 +37,8 @@ const MENU = [
 /* ---- Header & footer ---- */
 function currentPage() {
   const p = location.pathname.split("/").pop();
-  return p === "" ? "index.html" : p;
+  if (p === "") return "index.html";
+  return p.includes(".") ? p : p + ".html";   // Cloudflare drops ".html" from addresses
 }
 
 function el(tag, attrs, text) {

@@ -1,0 +1,11 @@
+# Files Cloudflare should NOT publish on the website
+.git
+.github
+.gitignore
+.wrangler
+node_modules
+wrangler.jsonc
+_source
+apps-script
+HANDOFF.md
+Site Text starter.csv
