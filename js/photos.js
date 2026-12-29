@@ -15,26 +15,44 @@
   const albums = Object.keys(ALBUMS).sort().reverse();
 
   /* ---- big photo view ---- */
-  const big = el("img", { alt: "" }), count = el("p", { className: "lb-count" });
+  let big = el("img", { alt: "" }), turn = 0;
+  const count = el("p", { className: "lb-count" });
   const btn = (cls, label, sign, fn) => { const b = el("button", { type: "button", className: cls, textContent: sign, onclick: fn }); b.setAttribute("aria-label", label); return b; };
   const view = el("dialog", { className: "lightbox" }, big, count,
     btn("lb-close", "Close", "×", () => view.close()), btn("lb-prev", "Previous photo", "‹", () => show(at - 1)), btn("lb-next", "Next photo", "›", () => show(at + 1)));
   view.setAttribute("aria-label", "Photo");
   document.body.append(view);
-  function show(i) {
-    at = (i + photos.length) % photos.length;
-    big.src = photos[at].big; big.alt = "Camp photo " + (at + 1) + " of " + photos.length;
-    count.textContent = (at + 1) + " of " + photos.length;
+  // Loads a picture fully before it is shown, so nothing blank or half-drawn appears.
+  const load = src => { const im = el("img", { src, alt: "" }); return im.decode().then(() => im, () => im); };
+  const put = im => { im.alt = big.alt; big.replaceWith(im); big = im; };
+  // The small picture (already on the page) shows right away at full size; the sharp one replaces it in the same spot.
+  async function show(i, open) {
+    const n = photos.length, mine = ++turn;
+    at = (i + n) % n;
+    const p = photos[at], sharp = load(p.big), first = await Promise.race([load(p.small), sharp]);
+    if (mine !== turn || !(open || view.open)) return; // closed or moved on meanwhile
+    big.alt = "Camp photo " + (at + 1) + " of " + n;
+    put(first);
+    count.textContent = (at + 1) + " of " + n;
     if (!view.open) view.showModal();
+    const im = await sharp;
+    if (mine !== turn) return;
+    if (im !== first && im.naturalWidth) put(im);
+    for (const k of [at + 1, at - 1]) { const q = photos[(k + n) % n]; load(q.small); load(q.big); } // get the neighbours ready
   }
+  view.addEventListener("close", () => { turn++; });
   view.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
-  view.addEventListener("click", e => { if (e.target === view) view.close(); });
+  view.addEventListener("click", e => { // a click on the dark area closes
+    if (e.target !== view && e.target !== big) return;
+    const r = big.getBoundingClientRect(), s = Math.min(r.width / big.naturalWidth, r.height / big.naturalHeight) || 1;
+    if (Math.abs(e.clientX - r.left - r.width / 2) > big.naturalWidth * s / 2 || Math.abs(e.clientY - r.top - r.height / 2) > big.naturalHeight * s / 2) view.close();
+  });
   let x0 = null;
   view.addEventListener("touchstart", e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
   view.addEventListener("touchend", e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1)); });
 
   const grid = list => el("div", { className: "photo-grid" }, ...list.map((p, i) => {
-    const b = el("button", { type: "button", onclick: () => { photos = list; show(i); } }, pic(p.small, ""));
+    const b = el("button", { type: "button", onclick: () => { photos = list; show(i, true); } }, pic(p.small, ""));
     b.setAttribute("aria-label", "Open photo " + (i + 1)); return b;
   }));
 
