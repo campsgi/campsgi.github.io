@@ -20,6 +20,7 @@
 | Staff paperwork | staff-forms.html | For hired staff |
 | Old addresses | js/redirects.js | Sends old short links and numbered pages to the new pages |
 | Privacy | privacy.html | What the forms collect |
+| Search | js/search.js | The Search button at the top. It reads the pages itself, so edits show up on their own. **New page? Add its name to `PAGES`** at the top of the file. Popular searches are there too |
 | Not found | 404.html | Friendly "page not found" |
 
 Registration and donations still go to UltraCamp (links are in `js/site.js`, top of file).

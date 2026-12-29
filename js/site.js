@@ -2,6 +2,7 @@
    Silver Gan Israel — shared page script
    - Builds the header menu and footer on every page
    - Opens/closes the mobile menu
+   - Adds the Search button (the search itself is in js/search.js)
    - Fills in editable text from the "Site Text" Google Sheet
    ============================================================ */
 
@@ -90,7 +91,15 @@ function buildHeader() {
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
   });
 
-  w.append(brand, toggle, nav);
+  const search = el("button", { type: "button", class: "search-btn", "aria-label": "Search the website" });
+  search.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span>';
+  search.addEventListener("click", () => {
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    if (window.openSearch) window.openSearch();
+  });
+
+  w.append(brand, search, toggle, nav);
   header.appendChild(w);
   slot.replaceWith(top, header);
 }
@@ -281,8 +290,31 @@ function setupVideo() {
   });
 }
 
+/* ---- Search ---- */
+function loadSearch() {
+  document.body.appendChild(el("script", { src: "/js/search.js?v=202612291200" }));
+}
+
+// A search result links to "page.html#find=Heading". Go to that heading, and open it if it's a question.
+function goToFound() {
+  if (!location.hash.startsWith("#find=")) return;
+  let want;
+  try { want = decodeURIComponent(location.hash.slice(6)); } catch (e) { return; }
+  const flat = s => s.replace(/\s+/g, " ").trim();
+  const h = [...document.querySelectorAll("main h2, main h3, main summary")].find(n => flat(n.textContent) === flat(want));
+  if (!h) return;
+  if (h.tagName === "SUMMARY") h.parentElement.open = true;
+  h.classList.add("found");
+  setTimeout(() => h.classList.remove("found"), 2500);
+  h.scrollIntoView({ block: "start" });
+}
+
 buildHeader();
 buildFooter();
+loadSearch();
+goToFound();
+window.addEventListener("load", goToFound);
+window.addEventListener("hashchange", goToFound);
 buildFollow();
 setupVideo();
 startCountdown();
