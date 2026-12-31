@@ -8,6 +8,7 @@
 (function () {
   var SHORT = {
   "register": "https://www.ultracamp.com/clientlogin.aspx?idCamp=407&campCode=sgi",
+  "donate": "https://www.ultracamp.com/donations/donationintention.aspx?idCamp=407&campCode=sgi",
   "swag": "https://www.ultracamp.com/store/productCategories.aspx?idCamp=407&campCode=sgi",
   "brochure": "https://7945075f.flowpaper.com/Booklet55x85incheswithLinks/#page=1",
   "kiddycamp": "https://hebrewacademypreschool.org",
